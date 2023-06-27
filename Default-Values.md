@@ -12,7 +12,7 @@
 | DirtiesTo | [Item] |
 | MayRequestExtraItems | [Item] |
 | SplitSubItem | [Item] |
-| SplitDepletedItems | [Item] |
+| SplitDepletedItems | [Value Types](https://github.com/Yariazen/KitchenLib/wiki/Value-Types#items) |
 
 
 Additional properties that will show up in debug but are not important to your mod:
