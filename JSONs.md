@@ -6,7 +6,7 @@ The following information will be presented in the following format:
 | Key | The key used to reference the property in JSON |
 | Type | The value type expected in JSON |
 | Required | (True/False) True is a required property, False is an optional property.|
-| Default Value | The default value of this property |
+| Default | The default value of this property |
 | Value | This is either a list of possible properties or a description of the expected value |
 
 # Shared Properties
@@ -83,7 +83,7 @@ Type: Boolean
 
 Required: False
 
-Default Value: False
+Default: False
 
 Value: This determines whether you want to debug information to be outputted as the game starts. For workshop releases, please make sure this is set to false. This setting is purely for assisted debugging while in development.
 
@@ -94,20 +94,118 @@ Type: <String, SemVersion>
 
 Required: True
 
-Default Value: {}
+Default: {}
 
 Value: This describes your mod's dependencies. If the dependencies are not met, then your mod will not be loaded and an error will be logged.
 
 # Item
-  "Properties": [],
-  "Materials": [],
-  "Prefab": null,
-  "SidePrefab": null,
-  "Processes": [],
-  "DirtiesTo": null,
-  "MayRequestExtraItems": [],
-  "SplitSubItem": null,
-  "SplitDepletedItems": [],
+An Item describes a singular item.
+
+### Properties
+Key: Properties
+
+Type: [ItemProperty]
+
+Required: False
+
+Default: []
+
+Value: Properties are components defined by PlateUp to give your game data objects unique properties. More info can be found [here]()
+
+### Materials
+Key: Materials
+
+Type: [Material]
+
+Required: False
+
+Default: []
+
+Value: Materials describe how your prefab's components appear visually. Custom Materials can be created by pressing ``` ctrl alt t```.
+
+### Prefab
+Key: Prefab
+
+Type: String
+
+Required: False
+
+Default: null
+
+Value: If the value is an integer, it will be interpreted as an ID and the prefab of the game data object with the given ID will be used. If the value is an integer, then the asset will be interpreted as the path of the prefab within your AssetBundle. If this value is null and SidePrefab is provided, then Prefab is set equal to the value of SidePrefab because it is assumed your Item describes a side. If both values are null, then an Error Prefab will be used as a placeholder asset.
+
+### SidePrefab
+Key: SidePrefab
+
+Type: String
+
+Required: False
+
+Default: null
+
+Value: If the value is an integer, it will be interpreted as an ID and the prefab of the game data object with the given ID will be used. If the value is an integer, then the asset will be interpreted as the path of the prefab within your AssetBundle. If this value is null, then an Error SidePrefab will be used as a placeholder asset.
+
+### Processes
+Key: Processes
+
+Type: [ItemProcess]
+
+Required: False
+
+Default: []
+
+Value: Processes describes the ItemProcesses that this Item can undergo.
+
+### DirtiesTo
+Key: DirtiesTo
+
+Type: Item
+
+Required: False
+
+Default: null
+
+Value: This is the result Item provided once a customer has finished eating.
+
+### MayRequestExtraItems
+Key: MayRequestExtraItems
+
+Type: [Item]
+
+Required: False
+
+Default: []
+
+Value: No Clue
+
+### SplitSubItem
+Key: SplitSubItem
+
+Type: Item
+
+Required: False
+
+Default: null
+
+Value: This is what this Item can split to.
+
+### SplitDepletedItems
+Key: SplitDepletedItems
+
+Type: [Item]
+
+Required: False
+
+Default: []
+
+Value: These are the Items left after you've split all the Items out.
+
+### SplitByComponentsHolder
+Key: SplitByComponentsHolder
+
+Type: 
+  
+
   "SplitByComponentsHolder": null,
   "RefuseSplitWith": null,
   "DisposesTo": null,
